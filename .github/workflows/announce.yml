@@ -1,0 +1,23 @@
+name: Announce
+# One-off: posts the 1.0.0 release to Discord (the release ran before the webhook secret existed).
+on:
+  push:
+    branches: [ announce-1.0.0 ]
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    env:
+      WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_SYNC0P }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Discord announcement
+        shell: bash
+        run: |
+          if [ -z "$WEBHOOK" ]; then echo "::error::Secret DISCORD_WEBHOOK_SYNC0P not found"; exit 1; fi
+          VERSION=1.0.0
+          NEW=$(awk '/^## New in/{on=1; next} /^## /{on=0} on' RELEASE_NOTES.md | sed '/^[[:space:]]*$/d')
+          MSG=$(printf '**SYNC0P %s is out** – measures how late every device in your DAWless rig plays and hands the clock offsets to BR41NROD (Windows, macOS, Linux).\n\n%s\n\n**Download:** https://github.com/%s/releases/tag/v%s' \
+                "$VERSION" "$NEW" "$GITHUB_REPOSITORY" "$VERSION")
+          MSG=$(printf '%s' "$MSG" | head -c 1990)
+          jq -n --arg c "$MSG" '{content: $c, username: "SYNC0P", allowed_mentions: {parse: []}}' > payload.json
+          curl -fsS -H "Content-Type: application/json" -d @payload.json "$WEBHOOK"
