@@ -3,7 +3,7 @@ cmake_minimum_required (VERSION 3.22)
 # Oldest macOS the app runs on. Must be set before project().
 set (CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version")
 
-project (SYNC0P VERSION 1.0.0 LANGUAGES C CXX)
+project (SYNC0P VERSION 1.1.0 LANGUAGES C CXX)
 
 set (CMAKE_CXX_STANDARD 20)
 set (CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -53,15 +53,17 @@ juce_add_gui_app (SYNC0P
     MICROPHONE_PERMISSION_ENABLED TRUE
     MICROPHONE_PERMISSION_TEXT "SYNC0P listens to your audio interface input to hear when each device plays."
     NEEDS_CURL FALSE
-    NEEDS_WEB_BROWSER FALSE)
+    NEEDS_WEB_BROWSER FALSE
+    PLIST_TO_MERGE "<plist><dict><key>NSLocalNetworkUsageDescription</key><string>The phone remote lets your phone start the measurements over your Wi-Fi.</string></dict></plist>")
 
 target_sources (SYNC0P PRIVATE
     app/Main.cpp
     app/MainComponent.cpp
     app/Engine.cpp
-    app/Tester.cpp)
+    app/Tester.cpp
+    swtd-remote/SwtdRemote.cpp)
 
-target_include_directories (SYNC0P PRIVATE app swtd-core)
+target_include_directories (SYNC0P PRIVATE app swtd-core swtd-remote)
 
 target_compile_definitions (SYNC0P PRIVATE
     JUCE_WEB_BROWSER=0
