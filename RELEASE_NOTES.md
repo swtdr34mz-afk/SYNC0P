@@ -1,5 +1,10 @@
 **SYNC0P measures how late every device in your DAWless rig plays.** Free, offline, no account, no tracking.
 
+## New in 1.1.1
+<!-- no-announce -->
+
+- Fix: the phone remote connects at once - a phone browser's spare connections no longer hold it up, so no more scanning the QR code twice. The PHONE panel now says that Windows and the phone each ask once about network access.
+
 ## New in 1.1.0
 
 - **Phone remote:** click **PHONE** at the top, switch it on and scan the QR code with your phone (same Wi-Fi). Walk from device to device with the cable and press **GO** on the phone - plus SKIP, MEASURE ALL / STOP and SEND TO BR41NROD, with a line telling you which device is next. Nothing to install on the phone; *New link* makes old QR codes stop working.
