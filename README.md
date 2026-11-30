@@ -28,6 +28,7 @@ device. Spoken "sync-op". Free, offline, no account, no tracking. Windows 10/11,
 in its cable (handy: **PHONE** in the header puts GO, SKIP and MEASURE ALL on your phone over Wi-Fi, so you can
 press GO standing at the rack); with **ALL ON ONE MIXER** (every device reaches the input through a mixer) it runs straight
 through.
+**EDIT** on the phone makes it your own page: hide controls, move and rename them, pick knob or fader and make your own tabs (saved on this computer; **DEFAULT** brings the original back).
 
 ## Reading the results
 
