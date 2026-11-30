@@ -13,6 +13,7 @@
 #include "Widgets.h"
 
 #include <map>
+#include "SwtdRemote.h"
 
 namespace swtd::sync0p
 {
@@ -100,6 +101,11 @@ namespace swtd::sync0p
 
         juce::TextButton audioButton { "AUDIO" }, measureAllButton { "MEASURE ALL" }, sendButton { "SEND TO BR41NROD" };
         juce::TextButton mixerButton, goButton { "GO" }, skipButton { "SKIP" }, stopButton { "STOP" };
+
+        // Phone remote: walk from device to device with the cable and press GO on the phone.
+        swtd::remote::Remote remote { "SYNC0P", swtd::colours::blue };
+        std::unique_ptr<juce::Component> phoneButton;
+        void setupRemote();
         Stepper bpm { "", 60, 200, 120 };
 
         std::vector<juce::String> queue;

@@ -282,8 +282,29 @@ namespace swtd::sync0p
        #endif
         rebuildRows();
         applied = link::readApplied (settings.getFile().getParentDirectory());
+        setupRemote();
         setSize (1280, 820);
         startTimerHz (30);
+    }
+
+    void MainComponent::setupRemote()
+    {
+        using K = swtd::remote::Kind;
+        remote.addAction ("go", "GO", "MEASURE", [this] { if (waitingFor.isNotEmpty()) goButton.triggerClick(); }, K::pad);
+        remote.addAction ("skip", "SKIP", "MEASURE", [this] { if (waitingFor.isNotEmpty()) skipButton.triggerClick(); }, K::pad);
+        remote.addAction ("all", "MEASURE ALL / STOP", "MEASURE", [this] { measureAllButton.triggerClick(); }, K::pad);
+        remote.addAction ("send", "SEND TO BR41NROD", "MEASURE", [this] { if (! queueRunning && ! tester.busy()) sendButton.triggerClick(); }, K::pad);
+        remote.setLitGetter ("go", [this] { return waitingFor.isNotEmpty(); });
+        remote.setLitGetter ("all", [this] { return queueRunning; });
+        remote.setStatusGetter ([this]
+        {
+            if (waitingFor.isNotEmpty()) return "Plug in " + waitingFor + ", then GO";
+            if (tester.busy()) return "Measuring " + tester.deviceName() + " ...";
+            return juce::String (queueRunning ? "Measuring ..." : "Ready");
+        });
+        phoneButton = remote.makeButton (swtd::colours::text, swtd::colours::key);
+        addAndMakeVisible (*phoneButton);
+        remote.start();
     }
 
     MainComponent::~MainComponent()
@@ -653,8 +674,10 @@ namespace swtd::sync0p
         measureAllButton.setBounds (h.removeFromRight (128));
         h.removeFromRight (8);
         audioButton.setBounds (h.removeFromRight (78));
+        h.removeFromRight (8);
+        if (phoneButton != nullptr) phoneButton->setBounds (h.removeFromRight (92).reduced (0, 2));
 
-        auto cells = headerArea.withTrimmedLeft (236).withRight (audioButton.getX() - 12);
+        auto cells = headerArea.withTrimmedLeft (236).withRight ((phoneButton != nullptr ? phoneButton->getX() : audioButton.getX()) - 12);
         inputCell = cells.removeFromLeft (juce::jlimit (200, 320, cells.getWidth() - 330));
         tempoCell = cells.removeFromLeft (150);
         linkCell = cells;
