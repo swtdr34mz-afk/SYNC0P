@@ -79,6 +79,9 @@ jobs:
         include: ${{ fromJSON(needs.plan.outputs.matrix) }}
     runs-on: ${{ matrix.os }}
     name: ${{ matrix.name }}
+    # write: the Mac fallback puts its download straight into the release (step "into the release")
+    permissions:
+      contents: write
 
     steps:
       - uses: actions/checkout@v4
