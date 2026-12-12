@@ -3,7 +3,7 @@ cmake_minimum_required (VERSION 3.22)
 # Oldest macOS the app runs on. Must be set before project().
 set (CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version")
 
-project (SYNC0P VERSION 1.1.1 LANGUAGES C CXX)
+project (SYNC0P VERSION 1.1.2 LANGUAGES C CXX)
 
 set (CMAKE_CXX_STANDARD 20)
 set (CMAKE_CXX_STANDARD_REQUIRED ON)

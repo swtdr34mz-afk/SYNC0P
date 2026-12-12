@@ -1,6 +1,8 @@
 **SYNC0P measures how late every device in your DAWless rig plays.** Free, offline, no account, no tracking.
 
 ## Unreleased
+
+## New in 1.1.2
 <!-- no-announce -->
 - Mac: the installer now puts the VST3 into VST3/SWTDR34MZ, next to the other swtdr34mz plugins, and removes an older copy lying directly in VST3.
 
