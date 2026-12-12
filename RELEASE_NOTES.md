@@ -1,5 +1,7 @@
 **SYNC0P measures how late every device in your DAWless rig plays.** Free, offline, no account, no tracking.
 
+## Unreleased
+
 ## New in 1.1.1
 <!-- no-announce -->
 
