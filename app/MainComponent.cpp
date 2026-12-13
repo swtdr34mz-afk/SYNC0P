@@ -717,7 +717,7 @@ namespace swtd::sync0p
 
     void MainComponent::paint (juce::Graphics& g)
     {
-        g.fillAll (background);
+        swtd::drawBackground (g, getLocalBounds().toFloat());
         paintHeader (g);
 
         drawLabel (g, "Devices", listHeader.withTrimmedLeft (2), juce::Justification::centredLeft, label);
@@ -773,7 +773,7 @@ namespace swtd::sync0p
         drawLabel (g, "SWTD AUDIO", topLine, juce::Justification::bottomLeft, swtd::colours::brand);
         g.setColour (text);
         g.setFont (fonts::ui (19.0f, true).withExtraKerningFactor (0.14f));
-        g.drawText ("SYNC0P", brand.withTrimmedBottom (6), juce::Justification::topLeft);
+        swtd::drawName (g, "SYNC0P", brand.withTrimmedBottom (6));
 
         // input
         {
