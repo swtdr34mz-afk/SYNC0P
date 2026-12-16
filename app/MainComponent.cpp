@@ -272,7 +272,7 @@ namespace swtd::sync0p
         styleDanger (stopButton);
         stopButton.onClick = [this] { stopQueue(); };
 
-        for (auto* c : std::initializer_list<juce::Component*> { &audioButton, &measureAllButton, &sendButton, &mixerButton, &bpm })
+        for (auto* c : std::initializer_list<juce::Component*> { &audioButton, &measureAllButton, &sendButton, &mixerButton, &bpm, &kofi })
             addAndMakeVisible (c);
         for (auto* c : std::initializer_list<juce::Component*> { &goButton, &skipButton, &stopButton })
             addChildComponent (c);
@@ -676,8 +676,10 @@ namespace swtd::sync0p
         audioButton.setBounds (h.removeFromRight (78));
         h.removeFromRight (8);
         if (phoneButton != nullptr) phoneButton->setBounds (h.removeFromRight (92).reduced (0, 2));
+        h.removeFromRight (8);
+        kofi.setBounds (h.removeFromRight (26).withSizeKeepingCentre (26, 26));   // Ko-fi: in front of PHONE
 
-        auto cells = headerArea.withTrimmedLeft (236).withRight ((phoneButton != nullptr ? phoneButton->getX() : audioButton.getX()) - 12);
+        auto cells = headerArea.withTrimmedLeft (236).withRight (kofi.getX() - 12);
         inputCell = cells.removeFromLeft (juce::jlimit (200, 320, cells.getWidth() - 330));
         tempoCell = cells.removeFromLeft (150);
         linkCell = cells;
