@@ -6,6 +6,7 @@
 
 #include "Br41nrodLink.h"
 #include "Engine.h"
+#include "SwtdKofi.h"   /* (a copy of swtd-common's) */
 #include "Look.h"
 #include "Model.h"
 #include "SwtdTheme.h"
@@ -99,6 +100,7 @@ namespace swtd::sync0p
         juce::Viewport listView;
         juce::Component listContent;
 
+        swtd::KofiButton kofi;
         juce::TextButton audioButton { "AUDIO" }, measureAllButton { "MEASURE ALL" }, sendButton { "SEND TO BR41NROD" };
         juce::TextButton mixerButton, goButton { "GO" }, skipButton { "SKIP" }, stopButton { "STOP" };
 
