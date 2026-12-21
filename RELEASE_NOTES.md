@@ -1,6 +1,7 @@
 **SYNC0P measures how late every device in your DAWless rig plays.** Free, offline, no account, no tracking.
 
 ## Unreleased
+- Version numbers have two parts from now on (1.2, 1.3 ...). <!-- no-announce -->
 
 ## New in 1.2.1
 - New: a small Ko-fi button in front of PHONE. <!-- no-announce -->
