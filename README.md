@@ -7,7 +7,7 @@ One click hands the values to [BR41NROD](https://github.com/swtdr34mz-afk/BR41NR
 device. Spoken "sync-op". Free, offline, no account, no tracking. Windows 10/11, macOS 11 or newer, and Linux.
 
 **Download:** [Releases](https://github.com/swtdr34mz-afk/SYNC0P/releases) ·
-**Bugs & ideas:** [Discord](https://discord.gg/38wPnGZb7) · **Support:** [Ko-fi](https://ko-fi.com/swtdr34mz)
+**Bugs & ideas:** [Discord](https://discord.gg/QEp8KqBcdG) · **Support:** [Ko-fi](https://ko-fi.com/swtdr34mz)
 
 ## How it works
 

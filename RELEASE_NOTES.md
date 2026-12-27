@@ -34,4 +34,4 @@
 - **macOS:** unzip, move `SYNC0P.app` to *Applications*, double-click. macOS 15: when it says it cannot check the app, open *System Settings → Privacy & Security* and click *Open Anyway* (only the first time). Allow audio input when asked. Still blocked? In *Terminal*: `xattr -cr /Applications/SYNC0P.app`
 - **Linux:** unpack and run `SYNC0P/SYNC0P`.
 
-Bugs and ideas: [Discord](https://discord.gg/38wPnGZb7) · Support: [Ko-fi](https://ko-fi.com/swtdr34mz)
+Bugs and ideas: [Discord](https://discord.gg/QEp8KqBcdG) · Support: [Ko-fi](https://ko-fi.com/swtdr34mz)
